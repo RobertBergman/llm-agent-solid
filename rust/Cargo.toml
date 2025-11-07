@@ -1,0 +1,35 @@
+[package]
+name = "llm_agent"
+version = "1.0.0"
+edition = "2021"
+authors = ["Your Name"]
+description = "Simple LLM Agent with SOLID Principles - Rust Edition"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# HTTP client for API calls
+reqwest = { version = "0.11", features = ["json"] }
+
+# JSON serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# OpenAI API client
+async-openai = "0.18"
+
+# Environment variables
+dotenv = "0.15"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Async trait support
+async-trait = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
